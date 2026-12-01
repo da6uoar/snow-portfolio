@@ -1348,7 +1348,7 @@ document.querySelectorAll('.pi .itabs').forEach(w=>{const bs=[...w.querySelector
  function watch(f){const mark=()=>{if(f._dirty)return;f._dirty=true;setTimeout(()=>prep(f),300)};const hook=()=>{try{const d=f.contentDocument;d.addEventListener('pointerdown',mark,true);d.addEventListener('keydown',mark,true);const h=f.contentWindow.location.href;if(h!=='about:blank'&&h.split('#')[0]!==home(f))mark()}catch(_){}};f.addEventListener('load',hook);hook()}
  pg.querySelectorAll('.shotw .frm iframe').forEach(watch);
  function reset(f){if(!f||!f._dirty||f._swap)return;f._swap=true;const n=prep(f);
-  const go=()=>{n.style.zIndex='2';requestAnimationFrame(()=>{n.style.opacity='1';setTimeout(()=>{f.remove();n.style.cssText='';watch(n)},260)})};
+  const go=()=>{n.style.zIndex='2';void n.offsetWidth;n.style.opacity='1';setTimeout(()=>{f.remove();n.style.cssText='';watch(n)},260)};
   Promise.race([n._ready,new Promise(r=>setTimeout(r,4000))]).then(go)}
  bs.forEach(b=>b.addEventListener('click',()=>{step(b.dataset.s);reset(pg.querySelector('.shotw .frm[data-f="'+b.dataset.s+'"] iframe'))}));
  /* 왼쪽 사이트 안에서 '이번 주 만들 콘텐츠'를 열면 02 고르기, 만들기로 넘어가면 03 만들기를 자동 선택 (왼쪽 화면은 그대로) */
