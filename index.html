@@ -1339,7 +1339,7 @@ document.querySelectorAll('.pi .itabs').forEach(w=>{const bs=[...w.querySelector
  function step(k,keepFrame){k=String(k);const b=bs.find(x=>x.dataset.s===k);if(!b)return;bs.forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   pg.querySelectorAll('.spanel').forEach(x=>x.hidden=x.dataset.p!==k);
   if(!keepFrame){pg.querySelectorAll('.shotw .frm').forEach(x=>x.hidden=x.dataset.f!==k);document.getElementById('pxBar').textContent=b.dataset.bar}}
- bs.forEach(b=>b.addEventListener('click',()=>step(b.dataset.s)));
+ bs.forEach(b=>b.addEventListener('click',()=>{step(b.dataset.s);/* 누를 때마다 그 단계 화면을 처음 상태로 */const f=pg.querySelector('.shotw .frm[data-f="'+b.dataset.s+'"] iframe');if(f)f.src=f.getAttribute('src')}));
  /* 왼쪽 사이트 안에서 '이번 주 만들 콘텐츠'를 열면 02 고르기, 만들기로 넘어가면 03 만들기를 자동 선택 (왼쪽 화면은 그대로) */
  const frames=[...pg.querySelectorAll('.shotw iframe')];
  addEventListener('message',e=>{const d=e.data;if(!d||typeof d.pxStep!=='number'||![0,1,2].includes(d.pxStep))return;if(!frames.some(f=>f.contentWindow===e.source))return;step(d.pxStep,true)});
