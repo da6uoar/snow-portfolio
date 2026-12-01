@@ -907,6 +907,10 @@ html:not(.mob) .pi .chart .track{height:20px}}
 .pi .sub{margin-top:6px;font-size:15.5px;font-weight:600;color:#4e5968}
 /* 4쪽 영상 키우기: 기본 전체화면 버튼이 보이도록 */
 @media screen{html:not(.mob) .p4 .col .ph{width:210px}}
+/* 표지 맨 위 줄: 2쪽(.pf-top)과 같은 형식 */
+.cover .cv-top{position:absolute;top:32px;left:80px;right:80px;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;font-family:var(--wide);font-size:13px;font-weight:500;letter-spacing:.02em;color:#36414a}
+.cover .cv-top .kr{font-family:var(--kr);color:var(--o4)}
+html.mob .cover .cv-top{top:26px;left:20px;right:20px;font-size:11px;gap:10px}
 </style>
 </head>
 <body>
@@ -924,8 +928,7 @@ html:not(.mob) .pi .chart .track{height:20px}}
     <path d="M -20 400 C 120 330, 260 280, 420 330 C 600 390, 700 510, 860 500 C 1000 490, 1100 380, 1220 300"/>
   </svg>
 
-  <div class="hd hl">Marketer Portfolio <span class="kr">· 스노우의원 지원</span></div>
-  <div class="hd hr">2026</div>
+  <div class="cv-top"><div>© 2026&nbsp; Yoon Da Jeong</div><div>Marketer Portfolio <span class="kr">· 스노우의원 지원</span></div></div>
 
   <!-- 큰 폴더 + 태그 -->
   <div class="folder" style="left:450px;top:112px;width:350px;height:332px">
