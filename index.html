@@ -534,9 +534,9 @@
   html.mob .cover>.folder:not(.small){left:50%!important;top:118px!important;translate:-50% 0;scale:.6;transform-origin:top center}
   html.mob .cover>svg.cursor{left:calc(50% + 78px)!important;top:300px!important;width:34px;height:34px}
   html.mob .cover .folder.small{scale:.62;transform-origin:top left}
-  html.mob .cover .folder.small:nth-of-type(4){left:30px!important;top:360px!important}
-  html.mob .cover .folder.small:nth-of-type(5){left:auto!important;right:-14px;top:70px!important}
-  html.mob .cover .folder.small:nth-of-type(6){left:auto!important;right:-4px;top:330px!important}
+  html.mob .cover .folder.small:nth-of-type(3){left:30px!important;top:360px!important}
+  html.mob .cover .folder.small:nth-of-type(4){left:auto!important;right:-14px;top:70px!important}
+  html.mob .cover .folder.small:nth-of-type(5){left:auto!important;right:-4px;top:330px!important}
   html.mob .cover .big{font-size:23.5vw;bottom:-4.5vw;left:-2vw;right:-2vw;filter:blur(.8px)}
   @media (min-width:521px){html.mob .cover .big{font-size:160px;bottom:-30px}}
   /* 프로필 */
@@ -918,6 +918,24 @@ html.mob .cover .cv-top{top:26px;left:20px;right:20px;font-size:11px;gap:10px}
 .pcnote span{flex:1}
 .pcnote button{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:15px;line-height:30px;cursor:pointer;padding:0}
 @media print{.pcnote{display:none}}
+
+/* ===== 모바일 UI 다듬기 (html.mob 전용) ===== */
+html.mob .cover .folder.small:nth-of-type(3) .lbl{left:-24px;right:-24px}
+html.mob .cover .folder.small:is(:nth-of-type(4),:nth-of-type(5)) .lbl{left:auto;right:18px;text-align:right;white-space:nowrap}
+html.mob .p3 .p3flow>.st:last-child:nth-child(odd){grid-column:1/-1}
+html.mob .px .side{display:contents}
+html.mob .px .side>.shint{order:-3;margin-bottom:-6px}
+html.mob .px .side>.steps{order:-2}
+html.mob .px .shotw{order:-1}
+html.mob .px .steps button{padding:10px 12px;min-height:48px}
+html.mob .page.pi .stats span{white-space:normal;font-size:12.5px}
+html.mob .page.pi .stats b{font-size:26px}
+html.mob .page.pi .goal .gr{flex-wrap:wrap;gap:2px 10px;font-size:14.5px}
+html.mob .page.pi .goal .gr>span{flex:1 1 0;min-width:0;word-break:keep-all;line-height:1.4}
+html.mob .page.pi .goal .gr>b{margin-left:auto;white-space:nowrap}
+html.mob .p4 .col{grid-template-columns:132px 1fr}
+html.mob .p4 .col .ph{width:132px!important}
+@media (max-width:520px){html.mob .cover .big{font-size:22vw;left:0;right:0;text-align:center}}
 </style>
 </head>
 <body>
@@ -986,7 +1004,7 @@ html.mob .cover .cv-top{top:26px;left:20px;right:20px;font-size:11px;gap:10px}
       <div class="row"><span class="y">Name</span><span><b>윤다정</b></span><span class="rt"></span></div>
       <div class="row"><span class="y">Birth</span><span>2000.12.09</span><span class="rt"></span></div>
       <div class="row"><span class="y">Phone</span><span>010-2303-5662</span><span class="rt"></span></div>
-      <div class="row"><span class="y">E-mail</span><span>yoon_da_jeong@naver.com</span><span class="rt"></span></div>
+      <div class="row"><span class="y">E-mail</span><span>satine@kakao.com</span><span class="rt"></span></div>
     </div>
 
     <div class="sec">
@@ -1151,7 +1169,7 @@ html.mob .cover .cv-top{top:26px;left:20px;right:20px;font-size:11px;gap:10px}
       </div>
       <div class="card goal"><span class="lab">제안 목표 · 12주</span>
         <div class="gr"><span>유튜브 숏폼 조회수 중앙값</span><b><i>831 →</i><em>1,300회+</em></b></div>
-        <div class="gr"><span>숏폼 업로드 (유튜브 · 릴스)</span><b><i>월 1개 미만 →</i><em>주 2개</em></b></div>
+        <div class="gr"><span>숏폼 업로드 (유튜브&nbsp;·&nbsp;릴스)</span><b><i>월 1개 미만 →</i><em>주 2개</em></b></div>
         <div class="gr"><span>1천 회 넘는 숏폼</span><b><i>21개/48 →</i><em>월 6개</em></b></div>
         <div class="gr"><span>정보형 롱폼</span><b><i>1년 0개 →</i><em>월 2개</em></b></div>
         <div class="gr"><span>유튜브 롱폼 조회수 중앙값</span><b><i>311 →</i><em>1,500회+</em></b></div>
@@ -1221,7 +1239,7 @@ html.mob .cover .cv-top{top:26px;left:20px;right:20px;font-size:11px;gap:10px}
     </div>
     <div class="endband">
       <p>고객의 망설임을 아는 사람으로서,<br><b>스노우만의 언어로 그 망설임에 답하는 콘텐츠</b>를 만들겠습니다.</p>
-      <div class="ct"><b>윤다정</b><span>010-2303-5662</span><span>yoon_da_jeong@naver.com</span></div>
+      <div class="ct"><b>윤다정</b><span>010-2303-5662</span><span>satine@kakao.com</span></div>
     </div>
   </div>
 </section>
