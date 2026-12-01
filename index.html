@@ -1339,16 +1339,17 @@ document.querySelectorAll('.pi .itabs').forEach(w=>{const bs=[...w.querySelector
  function step(k,keepFrame){k=String(k);const b=bs.find(x=>x.dataset.s===k);if(!b)return;bs.forEach(x=>x.setAttribute('aria-selected',String(x===b)));
   pg.querySelectorAll('.spanel').forEach(x=>x.hidden=x.dataset.p!==k);
   if(!keepFrame){pg.querySelectorAll('.shotw .frm').forEach(x=>x.hidden=x.dataset.f!==k);document.getElementById('pxBar').textContent=b.dataset.bar}}
- /* 화면 안에서 누른 적이 있으면, 단계 버튼을 누를 때 처음 화면을 뒤에서 미리 불러와 겹쳐서 바꿈 (빈 화면 없이 크로스페이드) */
+ /* 화면 안을 누르면 처음 화면을 뒤에서 미리 불러 두고, 단계 버튼을 누르면 빈 화면 없이 바로 겹쳐서 바꿈 */
  const home=f=>new URL(f.getAttribute('src'),location.href).href;
- function watch(f){const mark=()=>f._dirty=true;const hook=()=>{try{const d=f.contentDocument;d.addEventListener('pointerdown',mark,true);d.addEventListener('keydown',mark,true);const h=f.contentWindow.location.href;if(h!=='about:blank'&&h.split('#')[0]!==home(f))mark()}catch(_){}};f.addEventListener('load',hook);hook()}
+ function prep(f){if(f._next)return f._next;const n=document.createElement('iframe');n.title=f.title;n.setAttribute('src',f.getAttribute('src'));
+  n.style.cssText='opacity:0;z-index:0;pointer-events:none;transition:opacity .24s cubic-bezier(.2,.8,.2,1)';f.style.zIndex='1';f.after(n);
+  n._ready=new Promise(res=>n.addEventListener('load',()=>{let d;try{d=n.contentDocument}catch(_){}Promise.race([d&&d.fonts?d.fonts.ready:0,new Promise(r=>setTimeout(r,500))]).then(()=>setTimeout(res,150))},{once:true}));
+  return f._next=n}
+ function watch(f){const mark=()=>{if(f._dirty)return;f._dirty=true;setTimeout(()=>prep(f),300)};const hook=()=>{try{const d=f.contentDocument;d.addEventListener('pointerdown',mark,true);d.addEventListener('keydown',mark,true);const h=f.contentWindow.location.href;if(h!=='about:blank'&&h.split('#')[0]!==home(f))mark()}catch(_){}};f.addEventListener('load',hook);hook()}
  pg.querySelectorAll('.shotw .frm iframe').forEach(watch);
- function reset(f){if(!f||!f._dirty||f._swap)return;f._swap=true;
-  const n=document.createElement('iframe');n.title=f.title;n.setAttribute('src',f.getAttribute('src'));n.style.cssText='opacity:0;transition:opacity .28s cubic-bezier(.2,.8,.2,1);z-index:2;pointer-events:none';
-  f.style.zIndex='1';f.after(n);
-  const show=()=>{n.style.opacity='1';setTimeout(()=>{f.remove();n.style.cssText='';watch(n)},300)};
-  n.addEventListener('load',()=>{let d;try{d=n.contentDocument}catch(_){}const ready=d&&d.fonts?d.fonts.ready:Promise.resolve();Promise.race([ready,new Promise(r=>setTimeout(r,600))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(show,120))))},{once:true});
-  setTimeout(()=>{if(n.style.opacity!=='1')show()},4000)}
+ function reset(f){if(!f||!f._dirty||f._swap)return;f._swap=true;const n=prep(f);
+  const go=()=>{n.style.zIndex='2';requestAnimationFrame(()=>{n.style.opacity='1';setTimeout(()=>{f.remove();n.style.cssText='';watch(n)},260)})};
+  Promise.race([n._ready,new Promise(r=>setTimeout(r,4000))]).then(go)}
  bs.forEach(b=>b.addEventListener('click',()=>{step(b.dataset.s);reset(pg.querySelector('.shotw .frm[data-f="'+b.dataset.s+'"] iframe'))}));
  /* 왼쪽 사이트 안에서 '이번 주 만들 콘텐츠'를 열면 02 고르기, 만들기로 넘어가면 03 만들기를 자동 선택 (왼쪽 화면은 그대로) */
  const frames={some:fn=>[...pg.querySelectorAll('.shotw iframe')].some(fn)};
