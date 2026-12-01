@@ -1341,7 +1341,7 @@ document.querySelectorAll('.pi .itabs').forEach(w=>{const bs=[...w.querySelector
   if(!keepFrame){pg.querySelectorAll('.shotw .frm').forEach(x=>x.hidden=x.dataset.f!==k);document.getElementById('pxBar').textContent=b.dataset.bar}}
  /* 화면 안에서 누른 적이 있으면, 단계 버튼을 누를 때 처음 화면을 뒤에서 미리 불러와 겹쳐서 바꿈 (빈 화면 없이 크로스페이드) */
  const home=f=>new URL(f.getAttribute('src'),location.href).href;
- function watch(f){const mark=()=>f._dirty=true;const hook=()=>{try{const d=f.contentDocument;d.addEventListener('pointerdown',mark,true);d.addEventListener('keydown',mark,true);if(f.contentWindow.location.href.split('#')[0]!==home(f))mark()}catch(_){mark()}};f.addEventListener('load',hook);hook()}
+ function watch(f){const mark=()=>f._dirty=true;const hook=()=>{try{const d=f.contentDocument;d.addEventListener('pointerdown',mark,true);d.addEventListener('keydown',mark,true);const h=f.contentWindow.location.href;if(h!=='about:blank'&&h.split('#')[0]!==home(f))mark()}catch(_){}};f.addEventListener('load',hook);hook()}
  pg.querySelectorAll('.shotw .frm iframe').forEach(watch);
  function reset(f){if(!f||!f._dirty||f._swap)return;f._swap=true;
   const n=document.createElement('iframe');n.title=f.title;n.setAttribute('src',f.getAttribute('src'));n.style.cssText='opacity:0;transition:opacity .28s cubic-bezier(.2,.8,.2,1);z-index:2;pointer-events:none';
